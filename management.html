@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privex OS — الإدارة والملكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+/* ============================================================
+   Privex Founders OS — نظام التصميم الموحد
+   ============================================================ */
+:root{
+  --bg:#0A1128;
+  --bg-2:#0F1838;
+  --bg-3:#141F48;
+  --glass:rgba(255,255,255,0.045);
+  --glass-strong:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.10);
+  --border-strong:rgba(255,255,255,0.18);
+  --text:#EAF0FF;
+  --text-2:#9FACD1;
+  --text-3:#6B77A0;
+  --purple:#7C5CFF;
+  --purple-soft:rgba(124,92,255,0.16);
+  --cyan:#3EE0E8;
+  --cyan-soft:rgba(62,224,232,0.13);
+  --gold:#D9A94A;
+  --gold-soft:rgba(217,169,74,0.14);
+  --green:#3DDC97;
+  --green-soft:rgba(61,220,151,0.14);
+  --red:#FF6B7A;
+  --red-soft:rgba(255,107,122,0.13);
+  --shadow:0 10px 30px rgba(0,0,0,0.35);
+  --radius:16px;
+  --radius-sm:10px;
+  --sidebar-w:250px;
+  --font:'Tajawal',system-ui,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#F2F4FB;
+  --bg-2:#FFFFFF;
+  --bg-3:#E9EDF8;
+  --glass:rgba(10,17,40,0.03);
+  --glass-strong:rgba(10,17,40,0.06);
+  --border:rgba(10,17,40,0.10);
+  --border-strong:rgba(10,17,40,0.18);
+  --text:#131B3A;
+  --text-2:#48557E;
+  --text-3:#7A85AB;
+  --purple-soft:rgba(124,92,255,0.10);
+  --cyan-soft:rgba(20,160,170,0.10);
+  --gold-soft:rgba(180,130,30,0.12);
+  --green-soft:rgba(20,150,100,0.10);
+  --red-soft:rgba(220,60,80,0.10);
+  --shadow:0 10px 30px rgba(30,40,80,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(124,92,255,0.20), transparent 60%),
+    radial-gradient(700px 450px at 0% 110%, rgba(62,224,232,0.10), transparent 55%);
+  background-attachment:fixed;
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.001s!important;transition-duration:0.001s!important}
+}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font);cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+
+.layout{display:flex;min-height:100vh}
+.main{flex:1;min-width:0;padding:24px clamp(14px,3vw,36px) 90px;max-width:1250px;margin-inline:auto}
+@media(min-width:901px){.main{padding-bottom:40px}}
+
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;position:sticky;top:0;height:100vh;
+  background:linear-gradient(180deg,var(--bg-2),var(--bg));
+  border-inline-start:1px solid var(--border);
+  display:flex;flex-direction:column;padding:18px 14px;overflow-y:auto;z-index:40;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.brand-logo{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  color:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 16px rgba(124,92,255,0.4);
+}
+.brand-name{font-weight:800;font-size:17px;letter-spacing:0.3px}
+.brand-sub{font-size:11px;color:var(--text-3)}
+.nav-group-title{font-size:11px;color:var(--text-3);margin:12px 10px 6px;font-weight:700}
+.nav-link{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius-sm);
+  color:var(--text-2);font-size:14px;font-weight:500;transition:background .18s,color .18s;
+  border:1px solid transparent;
+}
+.nav-link i,.nav-link svg{width:17px;height:17px;flex-shrink:0}
+.nav-link:hover{background:var(--glass-strong);color:var(--text)}
+.nav-link.active{background:var(--purple-soft);color:var(--text);border-color:rgba(124,92,255,0.35)}
+.nav-link .done-dot{margin-inline-start:auto;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.nav-link .current-dot{margin-inline-start:auto;width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sidebar-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.page-title{font-size:clamp(20px,3vw,27px);font-weight:800}
+.page-title span{background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--border);font-size:13px;color:var(--text-2);
+}
+.chip .avatar{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.icon-btn{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--glass);border:1px solid var(--border);color:var(--text-2);transition:.18s;
+}
+.icon-btn:hover{background:var(--glass-strong);color:var(--text)}
+.save-indicator{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3);opacity:0;transition:opacity .3s}
+.save-indicator.show{opacity:1;color:var(--green)}
+
+.card{
+  background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);transition:transform .2s,border-color .2s;
+}
+.card-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.card-title i,.card-title svg{width:18px;height:18px;color:var(--purple)}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.grid-2{grid-template-columns:1fr}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:12px;border:1px solid transparent;
+  font-size:14px;font-weight:700;transition:.2s;
+}
+.btn i,.btn svg{width:16px;height:16px}
+.btn-primary{background:linear-gradient(135deg,var(--purple),#5A3DF0);color:#fff;box-shadow:0 8px 20px rgba(124,92,255,0.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(124,92,255,0.45)}
+.btn-ghost{background:var(--glass);border-color:var(--border);color:var(--text-2)}
+.btn-ghost:hover{background:var(--glass-strong);color:var(--text)}
+.btn-gold{background:var(--gold-soft);border-color:rgba(217,169,74,0.4);color:var(--gold)}
+.btn-gold:hover{background:rgba(217,169,74,0.24)}
+.btn-green{background:var(--green-soft);border-color:rgba(61,220,151,0.4);color:var(--green)}
+.btn-green:hover{background:rgba(61,220,151,0.24)}
+.mini-btn{
+  padding:6px 11px;font-size:12px;border-radius:8px;border:1px solid var(--border);
+  background:var(--glass);color:var(--text-2);transition:.18s;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.mini-btn i,.mini-btn svg{width:13px;height:13px}
+.mini-btn:hover{background:var(--glass-strong);color:var(--text)}
+.mini-btn.gold{border-color:rgba(217,169,74,0.4);color:var(--gold)}
+.mini-btn.red{border-color:rgba(255,107,122,0.4);color:var(--red)}
+.mini-btn.green{border-color:rgba(61,220,151,0.4);color:var(--green)}
+.mini-btn.purple{border-color:rgba(124,92,255,0.4);color:var(--purple)}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:var(--text-2)}
+.field input[type="text"],.field input[type="number"],.field select,.field textarea{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:11px;
+  padding:11px 13px;color:var(--text);font-family:var(--font);font-size:14px;
+  transition:border-color .18s;width:100%;
+}
+.field textarea{resize:vertical;min-height:80px;line-height:1.9}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);outline:none}
+.field .hint{font-size:11.5px;color:var(--text-3)}
+.inline-error{font-size:12px;color:var(--red);margin-top:4px}
+
+.tag{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.tag i,.tag svg{width:11px;height:11px}
+.tag.draft{background:var(--glass-strong);color:var(--text-3)}
+.tag.open{background:var(--cyan-soft);color:var(--cyan)}
+.tag.approved{background:var(--green-soft);color:var(--green)}
+.tag.rejected{background:var(--red-soft);color:var(--red)}
+.tag.deferred{background:var(--gold-soft);color:var(--gold)}
+.tag.reopened{background:var(--purple-soft);color:var(--purple)}
+
+.notice{
+  display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:var(--radius-sm);
+  font-size:13px;line-height:1.9;margin-top:12px;
+}
+.notice i,.notice svg{width:17px;height:17px;flex-shrink:0;margin-top:3px}
+.notice.gold{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(217,169,74,0.3)}
+.notice.cyan{background:var(--cyan-soft);color:var(--cyan);border:1px solid rgba(62,224,232,0.3)}
+.notice.red{background:var(--red-soft);color:var(--red);border:1px solid rgba(255,107,122,0.3)}
+.notice.green{background:var(--green-soft);color:var(--green);border:1px solid rgba(61,220,151,0.3)}
+
+/* بطاقات المناصب */
+.pos-card{
+  border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;
+  background:var(--glass);margin-bottom:10px;
+}
+.pos-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pos-name{font-weight:800;font-size:14.5px}
+.pos-holder{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)}
+.pos-holder .avatar{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
+.pos-duties{font-size:13px;color:var(--text-2);line-height:1.9;margin-top:7px;white-space:pre-wrap}
+.pos-actions{margin-inline-start:auto;display:flex;gap:6px}
+
+/* جدول الملكية */
+.equity-row{
+  display:grid;grid-template-columns:1.4fr 110px 42px;gap:10px;align-items:center;margin-bottom:10px;
+}
+.equity-row select,.equity-row input{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:10px;
+  padding:10px 12px;color:var(--text);font-family:var(--font);font-size:13.5px;width:100%;
+}
+.equity-row input:focus,.equity-row select:focus{border-color:var(--purple);outline:none}
+.equity-row input.bad{border-color:var(--red)}
+.equity-sum{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border-radius:var(--radius-sm);font-weight:800;font-size:14px;margin-top:6px;
+}
+.equity-sum.ok{background:var(--green-soft);color:var(--green);border:1px solid rgba(61,220,151,0.35)}
+.equity-sum.warn{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(217,169,74,0.35)}
+.equity-sum.bad{background:var(--red-soft);color:var(--red);border:1px solid rgba(255,107,122,0.35)}
+
+/* الرسم الدائري */
+.donut-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.donut{width:170px;height:170px;border-radius:50%;position:relative;flex-shrink:0;transition:.4s}
+.donut::after{content:'';position:absolute;inset:24%;border-radius:50%;background:var(--bg-2);border:1px solid var(--border)}
+.donut-center{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:2;
+  font-weight:800;font-size:19px;
+}
+.donut-center small{display:block;font-size:10.5px;color:var(--text-3);font-weight:600;text-align:center}
+.legend{display:flex;flex-direction:column;gap:8px;min-width:150px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:13px}
+.legend-item .sw{width:13px;height:13px;border-radius:4px;flex-shrink:0}
+.legend-item b{margin-inline-start:auto}
+
+/* قواعد اتخاذ القرار */
+.rule-row{
+  display:grid;grid-template-columns:1.3fr 1fr 42px;gap:10px;align-items:center;margin-bottom:10px;
+}
+.rule-row input,.rule-row select{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:10px;
+  padding:10px 12px;color:var(--text);font-family:var(--font);font-size:13.5px;width:100%;
+}
+.rule-row input:focus,.rule-row select:focus{border-color:var(--purple);outline:none}
+
+/* بطاقة القرار (محرك التصويت) */
+.decision-card{
+  border:1px solid var(--border);border-radius:var(--radius);padding:17px;
+  background:var(--glass);margin-bottom:14px;
+}
+.decision-card.open{border-color:rgba(62,224,232,0.45)}
+.decision-card.approved{border-color:rgba(61,220,151,0.45)}
+.decision-card.rejected{border-color:rgba(255,107,122,0.4)}
+.d-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.d-title{font-weight:800;font-size:15px;flex:1;min-width:150px}
+.d-text{font-size:13.5px;color:var(--text-2);line-height:2;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;white-space:pre-wrap}
+.d-meta{font-size:11.5px;color:var(--text-3);margin-top:8px}
+.vote-btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.vote-btn{
+  flex:1;min-width:110px;padding:11px;border-radius:11px;font-size:13.5px;font-weight:800;
+  border:1px solid var(--border);background:var(--glass);color:var(--text-2);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s;
+}
+.vote-btn i,.vote-btn svg{width:15px;height:15px}
+.vote-btn.agree:hover{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.vote-btn.disagree:hover{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.vote-btn.abstain:hover{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.result-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px}
+.result-label{width:78px;flex-shrink:0;font-weight:700;color:var(--text-2)}
+.result-track{flex:1;height:9px;border-radius:999px;background:var(--glass-strong);overflow:hidden;border:1px solid var(--border)}
+.result-fill{height:100%;border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.3,1)}
+.result-fill.agree{background:var(--green)}
+.result-fill.disagree{background:var(--red)}
+.result-fill.abstain{background:var(--gold)}
+.result-num{width:56px;flex-shrink:0;text-align:start;color:var(--text-3);font-weight:700}
+.voters-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.voter-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:700;border:1px solid var(--border);background:var(--glass);
+}
+.voter-pill .dot{width:8px;height:8px;border-radius:50%}
+.voter-pill .dot.agree{background:var(--green)}
+.voter-pill .dot.disagree{background:var(--red)}
+.voter-pill .dot.abstain{background:var(--gold)}
+
+.empty{
+  text-align:center;padding:34px 18px;color:var(--text-3);border:1px dashed var(--border-strong);
+  border-radius:var(--radius);background:var(--glass);
+}
+.empty i,.empty svg{width:36px;height:36px;margin-bottom:10px;color:var(--text-3)}
+.empty h3{color:var(--text-2);font-size:15px;margin-bottom:6px}
+.empty p{font-size:13px;line-height:1.8}
+
+.toast-wrap{position:fixed;bottom:86px;inset-inline-start:16px;z-index:200;display:flex;flex-direction:column;gap:10px}
+@media(min-width:901px){.toast-wrap{bottom:22px}}
+.toast{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:13px;
+  background:var(--bg-2);border:1px solid var(--border-strong);box-shadow:var(--shadow);
+  font-size:13.5px;font-weight:600;min-width:230px;max-width:88vw;
+  animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2);
+}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastOut{to{transform:translateY(12px);opacity:0}}
+.toast i,.toast svg{width:17px;height:17px;flex-shrink:0}
+.toast.success i{color:var(--green)}.toast.error i{color:var(--red)}.toast.info i{color:var(--cyan)}
+
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(4,8,22,0.7);backdrop-filter:blur(5px);
+  z-index:150;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-overlay.open{display:flex;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--bg-2);border:1px solid var(--border-strong);border-radius:18px;
+  padding:24px;max-width:460px;width:100%;box-shadow:var(--shadow);
+  animation:modalIn .3s cubic-bezier(.2,.9,.3,1.15);
+}
+@keyframes modalIn{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{font-size:17px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.modal p{font-size:13.5px;color:var(--text-2);line-height:1.9;margin-bottom:18px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-start}
+
+.mobile-nav{
+  display:none;position:fixed;bottom:0;inset-inline:0;z-index:60;
+  background:rgba(10,17,40,0.92);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border-strong);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+[data-theme="light"] .mobile-nav{background:rgba(255,255,255,0.92)}
+.mobile-nav-inner{display:flex;justify-content:space-around}
+.mnav-link{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;color:var(--text-3);font-size:10.5px;font-weight:600}
+.mnav-link i,.mnav-link svg{width:19px;height:19px}
+.mnav-link.active{color:var(--purple)}
+.drawer-btn{display:none}
+.drawer-overlay{position:fixed;inset:0;background:rgba(4,8,22,0.6);z-index:80;display:none}
+.drawer-overlay.open{display:block}
+@media(max-width:900px){
+  .sidebar{
+    position:fixed;inset-inline-end:0;top:0;transform:translateX(100%);
+    transition:transform .3s cubic-bezier(.2,.8,.3,1);z-index:90;height:100dvh;
+    box-shadow:-10px 0 40px rgba(0,0,0,0.4);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .mobile-nav{display:block}
+  .drawer-btn{display:grid}
+}
+.fade-up{animation:fadeUp .5s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ==================== الشريط الجانبي ==================== -->
+  <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+    <div class="brand">
+      <div class="brand-logo">P</div>
+      <div>
+        <div class="brand-name">Privex OS</div>
+        <div class="brand-sub">نظام اجتماع المؤسسين</div>
+      </div>
+    </div>
+    <nav id="navLinks"></nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost" id="themeToggle" style="width:100%">
+        <i data-lucide="moon"></i><span id="themeLabel">الوضع الفاتح</span>
+      </button>
+    </div>
+  </aside>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ==================== المحتوى ==================== -->
+  <main class="main">
+    <div class="topbar">
+      <button class="icon-btn drawer-btn" id="drawerBtn" aria-label="فتح القائمة"><i data-lucide="menu"></i></button>
+      <h1 class="page-title">الإدارة <span>والملكية</span></h1>
+      <div class="topbar-actions">
+        <span class="save-indicator" id="saveIndicator"><i data-lucide="check-circle-2"></i> تم الحفظ</span>
+        <div class="chip" id="activeParticipantChip" title="المشارك النشط — يُغيَّر من صفحة المشاركين" style="cursor:pointer">
+          <span class="avatar" id="apAvatar" style="background:var(--text-3)">؟</span>
+          <span id="apName">لا يوجد مشارك نشط</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- شرح المحور -->
+    <section class="card fade-up" style="background:linear-gradient(120deg,var(--purple-soft),var(--cyan-soft));border-color:var(--border-strong)">
+      <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <div class="card-title" style="margin-bottom:8px"><i data-lucide="shield-check"></i> المحور الثاني: من يدير؟ ومن يملك؟</div>
+          <p style="font-size:13.5px;color:var(--text-2);line-height:2.1">
+            هنا يتفق المؤسسون الأربعة على ثلاث ركائز: <b style="color:var(--text)">المناصب والصلاحيات</b> (من يمسك ماذا؟)، <b style="color:var(--text)">توزيع الملكية</b> (كم يملك كل مؤسس من الأسهم؟)، و<b style="color:var(--text)">آلية اتخاذ القرار</b> (أي قرارات يتخذها صاحب المنصب مباشرة، وأيها تحتاج أغلبية أو إجماعًا؟).
+            حرّروا البيانات أدناه، ثم ولّدوا المقترح النهائي وصوّتوا عليه.
+          </p>
+          <p style="font-size:12.5px;color:var(--text-3);line-height:2;margin-top:6px">
+            أسئلة موجهة: هل نوزع الملكية بالتساوي 25% لكل مؤسس أم حسب المساهمة؟ من يوقّع العقود؟ من يصرف الأموال؟ ما الحد المالي الذي يتطلب موافقة الجميع؟
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;min-width:170px">
+          <span id="topicStateTag"></span>
+          <button class="btn btn-gold" id="markCurrentBtn"><i data-lucide="play"></i> بدء مناقشة المحور</button>
+          <button class="btn btn-green" id="markDoneBtn"><i data-lucide="check-check"></i> وضع علامة مكتمل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- فصل الملكية عن مستحقات العمل -->
+    <section class="card fade-up" style="margin-top:18px">
+      <div class="card-title"><i data-lucide="git-branch"></i> مبدأ أساسي: الملكية شيء، ومستحقات العمل شيء آخر</div>
+      <div class="grid grid-2" style="gap:12px">
+        <div style="background:var(--gold-soft);border:1px solid rgba(217,169,74,0.3);border-radius:var(--radius-sm);padding:14px 16px">
+          <b style="color:var(--gold);font-size:14px">🏛 بصفتك مالكًا (مساهمًا)</b>
+          <p style="font-size:13px;color:var(--text-2);line-height:2;margin-top:6px">
+            تحصل على <b style="color:var(--text)">حصتك من أرباح الشركة</b> عند توزيعها وفق نسبة أسهمك، ولك حق التصويت على القرارات الكبرى — <b style="color:var(--text)">حتى لو لم تنفذ أي مهمة</b>.
+          </p>
+        </div>
+        <div style="background:var(--cyan-soft);border:1px solid rgba(62,224,232,0.3);border-radius:var(--radius-sm);padding:14px 16px">
+          <b style="color:var(--cyan);font-size:14px">🛠 بصفتك منفذًا (عاملًا)</b>
+          <p style="font-size:13px;color:var(--text-2);line-height:2;margin-top:6px">
+            تحصل على <b style="color:var(--text)">مستحقات تشغيلية مقابل مشاركة فعلية فقط</b>: تنفيذ مهمة، جلب عميل، إغلاق صفقة، أو إشراف. كونك مؤسسًا لا يمنحك تلقائيًا نصيبًا من أي مشروع لم تشارك فيه.
+          </p>
+        </div>
+      </div>
+      <div class="notice gold"><i data-lucide="scale"></i>
+        <span>التفاصيل الكاملة لمستحقات العمل (مكافأة جلب العميل، عمولة إغلاق الصفقة، حصة الإشراف، الصناديق) تُناقش وتُعتمد بالتصويت في <a href="finance.html" style="text-decoration:underline;font-weight:700">محور المالية والتوزيع</a>.</span>
+      </div>
+    </section>
+
+    <section class="grid" style="grid-template-columns:1fr 1fr;margin-top:18px" id="mainGrid">
+
+      <!-- المناصب والصلاحيات -->
+      <div class="card fade-up" style="align-self:flex-start">
+        <div class="card-title"><i data-lucide="id-card"></i> المناصب والصلاحيات</div>
+        <div class="field">
+          <label for="posName">اسم المنصب</label>
+          <input type="text" id="posName" placeholder="مثال: المدير التنفيذي (CEO)">
+        </div>
+        <div class="field">
+          <label for="posHolder">الشخص المسؤول</label>
+          <select id="posHolder"><option value="">— غير محدد بعد —</option></select>
+        </div>
+        <div class="field">
+          <label for="posDuties">الصلاحيات والمسؤوليات</label>
+          <textarea id="posDuties" placeholder="مثال: تمثيل الشركة، توقيع العقود، الكلمة الفصل عند تعادل الأصوات..."></textarea>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="savePosBtn" style="flex:1"><i data-lucide="plus"></i> <span id="savePosLabel">إضافة المنصب</span></button>
+          <button class="btn btn-ghost" id="cancelPosBtn" style="display:none"><i data-lucide="x"></i> إلغاء</button>
+        </div>
+        <button class="btn btn-ghost" id="seedPositionsBtn" style="width:100%;margin-top:9px"><i data-lucide="wand-2"></i> إدراج المناصب المقترحة (5 مناصب)</button>
+        <div id="positionsList" style="margin-top:14px"></div>
+      </div>
+
+      <!-- توزيع الملكية -->
+      <div class="card fade-up" style="align-self:flex-start">
+        <div class="card-title"><i data-lucide="pie-chart"></i> توزيع الملكية والأسهم</div>
+        <p style="font-size:12.5px;color:var(--text-3);line-height:1.9;margin-bottom:12px">
+          أضف المساهمين وحدد نسبة كل منهم. يجب أن يبلغ المجموع 100% تمامًا قبل اعتماد التوزيع.
+        </p>
+        <div id="equityRows"></div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:4px">
+          <button class="mini-btn purple" id="addEquityBtn"><i data-lucide="plus"></i> إضافة مساهم</button>
+          <button class="mini-btn gold" id="equalSplitBtn"><i data-lucide="divide"></i> توزيع متساوٍ بين المضافين</button>
+          <button class="mini-btn" id="addFoundersBtn"><i data-lucide="crown"></i> إدراج كل المؤسسين</button>
+        </div>
+        <div class="equity-sum warn" id="equitySum"></div>
+        <div class="donut-wrap">
+          <div class="donut" id="donut">
+            <div class="donut-center"><span id="donutTotal">0%</span><small>الموزَّع من الأسهم</small></div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- آلية اتخاذ القرار -->
+    <section class="card fade-up" style="margin-top:18px">
+      <div class="card-title"><i data-lucide="git-merge"></i> آلية اتخاذ القرار حسب نوعه</div>
+      <p style="font-size:12.5px;color:var(--text-3);line-height:1.9;margin-bottom:12px">
+        حددوا لكل نوع من القرارات من يملك حق البت فيه. يمكن تعديل الأنواع وإضافة غيرها.
+      </p>
+      <div class="rule-row" style="margin-bottom:6px;font-size:12px;color:var(--text-3);font-weight:700">
+        <span>نوع القرار</span><span>آلية البت</span><span></span>
+      </div>
+      <div id="rulesList"></div>
+      <button class="mini-btn purple" id="addRuleBtn"><i data-lucide="plus"></i> إضافة نوع قرار</button>
+      <div class="field" style="margin-top:14px;margin-bottom:0">
+        <label for="mgNotes">ملاحظات النقاش (تُحفظ تلقائيًا)</label>
+        <textarea id="mgNotes" placeholder="نقاط الخلاف والاتفاق حول الإدارة والملكية..."></textarea>
+      </div>
+    </section>
+
+    <!-- ورشة القرار والتصويت -->
+    <section class="card fade-up" style="margin-top:18px">
+      <div class="card-title"><i data-lucide="gavel"></i> ورشة القرار: اعتماد الهيكل الإداري والملكية</div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px" id="proposalGrid">
+        <div>
+          <div class="field">
+            <label for="dTitle">عنوان القرار</label>
+            <input type="text" id="dTitle" placeholder="مثال: اعتماد الهيكل الإداري وتوزيع الملكية">
+          </div>
+          <div class="field" style="margin-bottom:8px">
+            <label for="dText">نص المقترح النهائي</label>
+            <textarea id="dText" style="min-height:130px" placeholder="نص القرار الذي سيُصوَّت عليه حرفيًا..."></textarea>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button class="btn btn-ghost" id="genProposalBtn"><i data-lucide="sparkles"></i> توليد المقترح من البيانات الحالية</button>
+            <button class="btn btn-primary" id="createDecisionBtn"><i data-lucide="file-plus-2"></i> إنشاء القرار</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;color:var(--text-2);line-height:2.1;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 15px">
+            <b style="color:var(--text)">قواعد التصويت الفعالة:</b><br>
+            <span id="rulesSummary"></span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px">
+        <div class="card-title" style="margin-bottom:10px"><i data-lucide="list-checks"></i> قرارات هذا المحور</div>
+        <div id="decisionsList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- تنقل الهاتف السفلي -->
+<nav class="mobile-nav" aria-label="تنقل سريع">
+  <div class="mobile-nav-inner">
+    <a class="mnav-link" href="index.html"><i data-lucide="layout-dashboard"></i>الرئيسية</a>
+    <a class="mnav-link" href="participants.html"><i data-lucide="users"></i>المشاركون</a>
+    <a class="mnav-link" href="meeting.html"><i data-lucide="gavel"></i>الاجتماع</a>
+    <a class="mnav-link" href="tasks.html"><i data-lucide="list-todo"></i>المهام</a>
+    <a class="mnav-link" href="final.html"><i data-lucide="file-check-2"></i>المحضر</a>
+  </div>
+</nav>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- نافذة تأكيد عامة -->
+<div class="modal-overlay" id="confirmOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3><i data-lucide="alert-triangle" style="color:var(--gold)"></i> تأكيد الإجراء</h3>
+    <p id="confirmMsg"></p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="confirmYes">تأكيد</button>
+      <button class="btn btn-ghost" id="confirmNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة إعادة فتح القرار -->
+<div class="modal-overlay" id="reopenOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3><i data-lucide="rotate-ccw" style="color:var(--purple)"></i> إعادة فتح القرار</h3>
+    <p>سيُعاد فتح القرار للتصويت في جولة جديدة، وتبقى نتائج الجولة السابقة موثقة في السجل. اذكر سبب إعادة الفتح:</p>
+    <div class="field">
+      <textarea id="reopenReason" placeholder="مثال: تغيّرت مساهمة أحد المؤسسين..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="reopenYes">إعادة الفتح</button>
+      <button class="btn btn-ghost" id="reopenNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Privex Founders OS — management.html
+   المناصب والصلاحيات + توزيع الملكية + آلية اتخاذ القرار
+   ============================================================ */
+
+/* ---------- مفاتيح التخزين الموحدة ---------- */
+const K = {
+  settings:   'privex_settings',
+  meeting:    'privex_meeting',
+  participants:'privex_participants',
+  votes:      'privex_votes',
+  decisions:  'privex_decisions',
+  finPolicy:  'privex_financial_policy',
+  projects:   'privex_projects',
+  tasks:      'privex_tasks',
+  funds:      'privex_funds',
+  log:        'privex_activity_log',
+  management: 'privex_management'
+};
+
+const PrivexStore = {
+  get(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      if(raw === null || raw === undefined) return fallback;
+      return JSON.parse(raw);
+    }catch(e){ console.warn('تعذر قراءة المفتاح', key, e); return fallback; }
+  },
+  set(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); showSaved(); return true; }
+    catch(e){ toast('تعذر الحفظ في المتصفح', 'error'); return false; }
+  }
+};
+
+function defaultSettings(){
+  return {
+    theme:'dark', approvalPercent:60, quorumMin:3, guestsCanVote:false,
+    voteType:'normal', showLiveResults:true, defaultCurrency:'USD',
+    iqdPerUsd:1310, activeParticipantId:null
+  };
+}
+function defaultMeeting(){
+  return {
+    name:'اجتماع تأسيس شركة Privex', date:'', startTime:'', facilitator:'',
+    status:'not_started', timerSeconds:0, timerRunning:false,
+    currentPage:'', currentTopic:'', generalNotes:'',
+    startedAt:null, endedAt:null, pageProgress:{}
+  };
+}
+function defaultManagement(){
+  return {
+    positions:[],                 // [{id, name, participantId, duties}]
+    equity:[],                    // [{participantId, percent}]
+    decisionRules:[
+      {id:'r1', type:'قرار تشغيلي يومي (تنفيذ مهمة، رد على عميل)', rule:'يقرره صاحب المنصب المختص مباشرة'},
+      {id:'r2', type:'قرار مالي يتجاوز 500$ (شراء، صرف، خصم)', rule:'أغلبية أصحاب حق التصويت'},
+      {id:'r3', type:'قرار استراتيجي أو تعديل ملكية أو دخول شريك', rule:'إجماع المؤسسين كاملًا'}
+    ],
+    discussionNotes:''
+  };
+}
+
+const PAGES = [
+  {file:'index.html',        key:'index',        name:'الرئيسية',            icon:'layout-dashboard', group:'الأساس', agenda:false},
+  {file:'participants.html', key:'participants', name:'المشاركون والتصويت',  icon:'users',            group:'الأساس', agenda:false},
+  {file:'company.html',      key:'company',      name:'هوية الشركة',         icon:'building-2',       group:'محاور الاجتماع', agenda:true},
+  {file:'management.html',   key:'management',   name:'الإدارة والملكية',    icon:'shield-check',     group:'محاور الاجتماع', agenda:true},
+  {file:'services.html',     key:'services',     name:'الخدمات والأسعار',    icon:'briefcase',        group:'محاور الاجتماع', agenda:true},
+  {file:'operations.html',   key:'operations',   name:'العمليات التشغيلية',  icon:'workflow',         group:'محاور الاجتماع', agenda:true},
+  {file:'finance.html',      key:'finance',      name:'المالية والتوزيع',    icon:'wallet',           group:'محاور الاجتماع', agenda:true},
+  {file:'projects.html',     key:'projects',     name:'المشاريع',            icon:'folder-kanban',    group:'محاور الاجتماع', agenda:true},
+  {file:'tasks.html',        key:'tasks',        name:'المهام',              icon:'list-todo',        group:'محاور الاجتماع', agenda:true},
+  {file:'marketing.html',    key:'marketing',    name:'التسويق والبودكاست',  icon:'megaphone',        group:'محاور الاجتماع', agenda:true},
+  {file:'strategy.html',     key:'strategy',     name:'الاستراتيجية',        icon:'target',           group:'محاور الاجتماع', agenda:true},
+  {file:'innovation.html',   key:'innovation',   name:'الابتكار والتطوير',   icon:'sparkles',         group:'محاور الاجتماع', agenda:true},
+  {file:'meeting.html',      key:'meeting',      name:'مركز الاجتماع',       icon:'gavel',            group:'الإدارة', agenda:false},
+  {file:'final.html',        key:'final',        name:'المحضر النهائي',      icon:'file-check-2',     group:'الإدارة', agenda:false},
+  {file:'settings.html',     key:'settings',     name:'الإعدادات',           icon:'settings-2',       group:'الإدارة', agenda:false}
+];
+const CURRENT_PAGE = 'management';
+const PAGE_TITLE = 'الإدارة والملكية';
+
+/* ---------- أدوات مشتركة ---------- */
+function uid(prefix){ return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7); }
+
+function toast(msg, type){
+  type = type || 'info';
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  const icons = {success:'check-circle-2', error:'x-circle', info:'info'};
+  el.innerHTML = '<i data-lucide="' + icons[type] + '"></i><span></span>';
+  el.querySelector('span').textContent = msg;
+  wrap.appendChild(el);
+  lucide.createIcons();
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(), 320); }, 3200);
+}
+
+let confirmCallback = null;
+function askConfirm(message, onYes){
+  document.getElementById('confirmMsg').textContent = message;
+  confirmCallback = onYes;
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+document.getElementById('confirmYes').addEventListener('click', ()=>{
+  document.getElementById('confirmOverlay').classList.remove('open');
+  if(typeof confirmCallback === 'function') confirmCallback();
+  confirmCallback = null;
+});
+document.getElementById('confirmNo').addEventListener('click', ()=>{
+  document.getElementById('confirmOverlay').classList.remove('open');
+  confirmCallback = null;
+});
+document.getElementById('confirmOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'confirmOverlay'){ e.target.classList.remove('open'); confirmCallback = null; }
+});
+
+let savedTimer = null;
+function showSaved(){
+  const el = document.getElementById('saveIndicator');
+  if(!el) return;
+  el.classList.add('show');
+  clearTimeout(savedTimer);
+  savedTimer = setTimeout(()=>el.classList.remove('show'), 1800);
+}
+
+function logActivity(action, details){
+  const log = PrivexStore.get(K.log, []);
+  const settings = PrivexStore.get(K.settings, defaultSettings());
+  const parts = PrivexStore.get(K.participants, []);
+  const actor = parts.find(p=>p.id === settings.activeParticipantId);
+  log.unshift({
+    id: uid('log'), at: new Date().toISOString(),
+    actorName: actor ? actor.name : 'النظام',
+    action: action, details: details || '', page: CURRENT_PAGE
+  });
+  if(log.length > 400) log.length = 400;
+  PrivexStore.set(K.log, log);
+}
+
+function escapeHtml(str){
+  return String(str == null ? '' : str)
+    .replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+    .replaceAll('"','&quot;').replaceAll("'",'&#39;');
+}
+function fmtDateTime(iso){
+  if(!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('ar-IQ',{month:'short',day:'numeric'}) + ' ' +
+         d.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+}
+
+/* ---------- المظهر ---------- */
+function applyTheme(){
+  const s = PrivexStore.get(K.settings, defaultSettings());
+  document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
+  const label = document.getElementById('themeLabel');
+  const btn = document.getElementById('themeToggle');
+  if(label) label.textContent = s.theme === 'light' ? 'الوضع الداكن' : 'الوضع الفاتح';
+  if(btn){
+    btn.querySelector('i, svg') && btn.querySelector('i, svg').remove();
+    const i = document.createElement('i');
+    i.setAttribute('data-lucide', s.theme === 'light' ? 'moon' : 'sun');
+    btn.prepend(i);
+    lucide.createIcons();
+  }
+}
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  const s = PrivexStore.get(K.settings, defaultSettings());
+  s.theme = (s.theme === 'light') ? 'dark' : 'light';
+  PrivexStore.set(K.settings, s);
+  applyTheme();
+});
+
+/* ---------- التنقل ---------- */
+function buildNav(){
+  const nav = document.getElementById('navLinks');
+  const meeting = PrivexStore.get(K.meeting, defaultMeeting());
+  let html = '', lastGroup = '';
+  PAGES.forEach(p=>{
+    if(p.group !== lastGroup){
+      html += '<div class="nav-group-title">' + p.group + '</div>';
+      lastGroup = p.group;
+    }
+    const state = meeting.pageProgress[p.key] || '';
+    let dot = '';
+    if(p.agenda && state === 'done') dot = '<span class="done-dot" title="مكتمل"></span>';
+    if(p.agenda && state === 'current') dot = '<span class="current-dot" title="قيد المناقشة"></span>';
+    html += '<a class="nav-link' + (p.key === CURRENT_PAGE ? ' active' : '') + '" href="' + p.file + '">' +
+            '<i data-lucide="' + p.icon + '"></i><span>' + p.name + '</span>' + dot + '</a>';
+  });
+  nav.innerHTML = html;
+}
+const sidebar = document.getElementById('sidebar');
+const drawerOverlay = document.getElementById('drawerOverlay');
+document.getElementById('drawerBtn').addEventListener('click', ()=>{
+  sidebar.classList.add('open'); drawerOverlay.classList.add('open');
+});
+drawerOverlay.addEventListener('click', ()=>{
+  sidebar.classList.remove('open'); drawerOverlay.classList.remove('open');
+});
+
+/* ---------- المشارك النشط ---------- */
+function getActiveParticipant(){
+  const s = PrivexStore.get(K.settings, defaultSettings());
+  const parts = PrivexStore.get(K.participants, []);
+  return parts.find(x=>x.id === s.activeParticipantId) || null;
+}
+function renderActiveParticipant(){
+  const p = getActiveParticipant();
+  const nameEl = document.getElementById('apName');
+  const avEl = document.getElementById('apAvatar');
+  if(p){
+    nameEl.textContent = p.name;
+    avEl.textContent = p.name.trim().charAt(0);
+    avEl.style.background = p.color || 'var(--purple)';
+  }else{
+    nameEl.textContent = 'لا يوجد مشارك نشط';
+    avEl.textContent = '؟';
+    avEl.style.background = 'var(--text-3)';
+  }
+}
+document.getElementById('activeParticipantChip').addEventListener('click', ()=>{
+  window.location.href = 'participants.html';
+});
+
+/* ---------- حالة المحور ---------- */
+function renderTopicState(){
+  const m = PrivexStore.get(K.meeting, defaultMeeting());
+  const state = m.pageProgress[CURRENT_PAGE] || 'pending';
+  const el = document.getElementById('topicStateTag');
+  const map = {
+    pending:'<span class="tag draft"><i data-lucide="circle"></i> لم يُناقش بعد</span>',
+    current:'<span class="tag deferred"><i data-lucide="radio"></i> قيد المناقشة الآن</span>',
+    done:'<span class="tag approved"><i data-lucide="check-check"></i> محور مكتمل</span>'
+  };
+  el.innerHTML = map[state];
+  lucide.createIcons();
+}
+document.getElementById('markCurrentBtn').addEventListener('click', ()=>{
+  const m = PrivexStore.get(K.meeting, defaultMeeting());
+  Object.keys(m.pageProgress).forEach(k=>{ if(m.pageProgress[k] === 'current') m.pageProgress[k] = 'pending'; });
+  m.pageProgress[CURRENT_PAGE] = 'current';
+  m.currentPage = CURRENT_PAGE; m.currentTopic = PAGE_TITLE;
+  PrivexStore.set(K.meeting, m);
+  logActivity('بدء مناقشة محور', PAGE_TITLE);
+  toast('بدأت مناقشة: ' + PAGE_TITLE, 'info');
+  renderTopicState(); buildNav(); lucide.createIcons();
+});
+document.getElementById('markDoneBtn').addEventListener('click', ()=>{
+  const m = PrivexStore.get(K.meeting, defaultMeeting());
+  m.pageProgress[CURRENT_PAGE] = 'done';
+  if(m.currentPage === CURRENT_PAGE){ m.currentPage = ''; m.currentTopic = ''; }
+  PrivexStore.set(K.meeting, m);
+  logActivity('إنهاء محور', PAGE_TITLE);
+  toast('اكتمل محور: ' + PAGE_TITLE, 'success');
+  renderTopicState(); buildNav(); lucide.createIcons();
+});
+
+/* ============================================================
+   المناصب والصلاحيات
+   ============================================================ */
+let editingPosId = null;
+
+const SUGGESTED_POSITIONS = [
+  {name:'المدير التنفيذي (CEO)', duties:'تمثيل الشركة رسميًا، توقيع العقود، الإشراف العام، الكلمة المرجحة عند تعادل الأصوات في القرارات التشغيلية.'},
+  {name:'المدير التقني (CTO)', duties:'الإشراف على المواقع والأنظمة والبنية التقنية، اعتماد الحلول التقنية، مراجعة جودة التسليمات البرمجية، أمن المعلومات الداخلي.'},
+  {name:'مدير العمليات (COO)', duties:'متابعة سير المشاريع والمهام، توزيع العمل، ضمان الالتزام بالمواعيد النهائية، التنسيق بين الفريق.'},
+  {name:'المدير المالي (CFO)', duties:'إدارة الصناديق والإيرادات والمصروفات، إعداد كشوف المستحقات، متابعة الدفعات من العملاء، التقارير المالية الشهرية.'},
+  {name:'مدير التسويق والمحتوى (CMO)', duties:'خطة المحتوى والحملات، إدارة حسابات الشركة، البودكاست، بناء المجتمع التقني وقناة الطلاب.'}
+];
+
+function rebuildHolderOptions(selectedId){
+  const parts = PrivexStore.get(K.participants, []);
+  const sel = document.getElementById('posHolder');
+  let html = '<option value="">— غير محدد بعد —</option>';
+  parts.forEach(p=>{
+    html += '<option value="' + p.id + '"' + (p.id === selectedId ? ' selected' : '') + '>' + escapeHtml(p.name) + '</option>';
+  });
+  sel.innerHTML = html;
+}
+
+document.getElementById('savePosBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('posName').value.trim();
+  if(!name){ toast('أدخل اسم المنصب', 'error'); return; }
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  const data = {
+    name: name,
+    participantId: document.getElementById('posHolder').value || null,
+    duties: document.getElementById('posDuties').value.trim()
+  };
+  if(editingPosId){
+    const idx = mg.positions.findIndex(p=>p.id === editingPosId);
+    if(idx !== -1) mg.positions[idx] = Object.assign({}, mg.positions[idx], data);
+    logActivity('تعديل منصب', name);
+    toast('حُدّث المنصب: ' + name, 'success');
+  }else{
+    mg.positions.push(Object.assign({id: uid('pos')}, data));
+    logActivity('إضافة منصب', name);
+    toast('أُضيف المنصب: ' + name, 'success');
+  }
+  PrivexStore.set(K.management, mg);
+  resetPosForm();
+  renderPositions();
+});
+
+function resetPosForm(){
+  editingPosId = null;
+  document.getElementById('posName').value = '';
+  document.getElementById('posDuties').value = '';
+  rebuildHolderOptions(null);
+  document.getElementById('savePosLabel').textContent = 'إضافة المنصب';
+  document.getElementById('cancelPosBtn').style.display = 'none';
+}
+document.getElementById('cancelPosBtn').addEventListener('click', resetPosForm);
+
+document.getElementById('seedPositionsBtn').addEventListener('click', ()=>{
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  let added = 0;
+  SUGGESTED_POSITIONS.forEach(sp=>{
+    if(!mg.positions.some(p=>p.name === sp.name)){
+      mg.positions.push({id: uid('pos'), name: sp.name, participantId: null, duties: sp.duties});
+      added++;
+    }
+  });
+  if(added === 0){ toast('المناصب المقترحة مضافة مسبقًا', 'info'); return; }
+  PrivexStore.set(K.management, mg);
+  logActivity('إدراج المناصب المقترحة', added + ' مناصب');
+  toast('أُدرجت ' + added + ' مناصب — حددوا المسؤول عن كل منها', 'success');
+  renderPositions();
+});
+
+function renderPositions(){
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  const parts = PrivexStore.get(K.participants, []);
+  const wrap = document.getElementById('positionsList');
+  if(mg.positions.length === 0){
+    wrap.innerHTML = '<div class="empty" style="padding:22px 14px"><i data-lucide="id-card"></i><h3>لا مناصب بعد</h3><p>أضف المناصب يدويًا أو أدرج المقترحات الخمسة وعدّلها.</p></div>';
+    lucide.createIcons();
+    return;
+  }
+  let html = '';
+  mg.positions.forEach(pos=>{
+    const holder = parts.find(p=>p.id === pos.participantId);
+    html += '<div class="pos-card"><div class="pos-head">' +
+      '<span class="pos-name">' + escapeHtml(pos.name) + '</span>' +
+      (holder
+        ? '<span class="pos-holder"><span class="avatar" style="background:' + escapeHtml(holder.color || '#7C5CFF') + '">' + escapeHtml(holder.name.charAt(0)) + '</span>' + escapeHtml(holder.name) + '</span>'
+        : '<span class="tag draft">غير مُسند</span>') +
+      '<div class="pos-actions">' +
+        '<button class="mini-btn" data-editpos="' + pos.id + '"><i data-lucide="pencil"></i></button>' +
+        '<button class="mini-btn red" data-delpos="' + pos.id + '"><i data-lucide="trash-2"></i></button>' +
+      '</div></div>' +
+      (pos.duties ? '<div class="pos-duties">' + escapeHtml(pos.duties) + '</div>' : '') +
+      '</div>';
+  });
+  wrap.innerHTML = html;
+  lucide.createIcons();
+  wrap.querySelectorAll('[data-editpos]').forEach(b=>b.addEventListener('click', ()=>{
+    const mg2 = PrivexStore.get(K.management, defaultManagement());
+    const pos = mg2.positions.find(p=>p.id === b.getAttribute('data-editpos'));
+    if(!pos) return;
+    editingPosId = pos.id;
+    document.getElementById('posName').value = pos.name;
+    document.getElementById('posDuties').value = pos.duties || '';
+    rebuildHolderOptions(pos.participantId);
+    document.getElementById('savePosLabel').textContent = 'حفظ التعديلات';
+    document.getElementById('cancelPosBtn').style.display = 'inline-flex';
+    document.getElementById('posName').focus();
+    document.getElementById('posName').scrollIntoView({behavior:'smooth', block:'center'});
+  }));
+  wrap.querySelectorAll('[data-delpos]').forEach(b=>b.addEventListener('click', ()=>{
+    const mg2 = PrivexStore.get(K.management, defaultManagement());
+    const pos = mg2.positions.find(p=>p.id === b.getAttribute('data-delpos'));
+    if(!pos) return;
+    askConfirm('سيُحذف منصب «' + pos.name + '». هل أنت متأكد؟', ()=>{
+      const mg3 = PrivexStore.get(K.management, defaultManagement());
+      mg3.positions = mg3.positions.filter(p=>p.id !== pos.id);
+      PrivexStore.set(K.management, mg3);
+      logActivity('حذف منصب', pos.name);
+      if(editingPosId === pos.id) resetPosForm();
+      toast('حُذف المنصب', 'info');
+      renderPositions();
+    });
+  }));
+}
+
+/* ============================================================
+   توزيع الملكية
+   ============================================================ */
+function renderEquity(){
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  const parts = PrivexStore.get(K.participants, []);
+  const wrap = document.getElementById('equityRows');
+
+  if(mg.equity.length === 0){
+    wrap.innerHTML = '<div style="font-size:12.5px;color:var(--text-3);padding:8px 2px">لم يُضف مساهمون بعد — استخدم «إدراج كل المؤسسين» أو «إضافة مساهم».</div>';
+  }else{
+    let html = '';
+    mg.equity.forEach((row, i)=>{
+      const usedIds = mg.equity.map(e=>e.participantId).filter((id, j)=>j !== i);
+      let opts = '<option value="">— اختر مساهمًا —</option>';
+      parts.forEach(p=>{
+        if(usedIds.includes(p.id)) return;
+        opts += '<option value="' + p.id + '"' + (p.id === row.participantId ? ' selected' : '') + '>' + escapeHtml(p.name) + '</option>';
+      });
+      const bad = row.percent < 0 || row.percent > 100;
+      html += '<div class="equity-row">' +
+        '<select data-eqsel="' + i + '">' + opts + '</select>' +
+        '<input type="number" min="0" max="100" step="0.5" value="' + row.percent + '" data-eqpct="' + i + '" class="' + (bad ? 'bad' : '') + '" aria-label="نسبة الملكية">' +
+        '<button class="mini-btn red" data-eqdel="' + i + '" style="justify-content:center"><i data-lucide="trash-2"></i></button>' +
+        '</div>';
+    });
+    wrap.innerHTML = html;
+  }
+  lucide.createIcons();
+
+  wrap.querySelectorAll('[data-eqsel]').forEach(sel=>sel.addEventListener('change', ()=>{
+    const mg2 = PrivexStore.get(K.management, defaultManagement());
+    mg2.equity[parseInt(sel.getAttribute('data-eqsel'),10)].participantId = sel.value || null;
+    PrivexStore.set(K.management, mg2);
+    renderEquity();
+  }));
+  wrap.querySelectorAll('[data-eqpct]').forEach(inp=>inp.addEventListener('input', ()=>{
+    let v = parseFloat(inp.value);
+    if(isNaN(v)) v = 0;
+    if(v < 0){ v = 0; inp.value = 0; toast('لا تُسمح النسب السالبة', 'error'); }
+    if(v > 100){ v = 100; inp.value = 100; toast('لا يمكن أن تتجاوز حصة الفرد 100%', 'error'); }
+    const mg2 = PrivexStore.get(K.management, defaultManagement());
+    mg2.equity[parseInt(inp.getAttribute('data-eqpct'),10)].percent = v;
+    PrivexStore.set(K.management, mg2);
+    renderEquitySummary();
+  }));
+  wrap.querySelectorAll('[data-eqdel]').forEach(b=>b.addEventListener('click', ()=>{
+    const mg2 = PrivexStore.get(K.management, defaultManagement());
+    mg2.equity.splice(parseInt(b.getAttribute('data-eqdel'),10), 1);
+    PrivexStore.set(K.management, mg2);
+    renderEquity();
+    renderEquitySummary();
+  }));
+
+  renderEquitySummary();
+}
+
+function renderEquitySummary(){
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  const parts = PrivexStore.get(K.participants, []);
+  const total = Math.round(mg.equity.reduce((s, e)=>s + (parseFloat(e.percent) || 0), 0) * 10) / 10;
+  const sumEl = document.getElementById('equitySum');
+  let cls, msg;
+  if(mg.equity.length === 0){ cls = 'warn'; msg = 'لم يبدأ التوزيع بعد'; }
+  else if(total === 100){ cls = 'ok'; msg = 'التوزيع مكتمل ✔'; }
+  else if(total < 100){ cls = 'warn'; msg = 'التوزيع ناقص — المتبقي ' + (Math.round((100 - total) * 10) / 10) + '%'; }
+  else{ cls = 'bad'; msg = 'التوزيع يتجاوز 100% بمقدار ' + (Math.round((total - 100) * 10) / 10) + '% — صحّحوه'; }
+  sumEl.className = 'equity-sum ' + cls;
+  sumEl.innerHTML = '<span>' + msg + '</span><span>' + total + '%</span>';
+
+  /* الرسم الدائري */
+  const donut = document.getElementById('donut');
+  const legend = document.getElementById('legend');
+  document.getElementById('donutTotal').textContent = total + '%';
+  const FALLBACK = ['#7C5CFF','#3EE0E8','#D9A94A','#3DDC97','#FF6B7A','#F97316','#38BDF8','#E879F9'];
+  let stops = [], acc = 0, legendHtml = '';
+  mg.equity.forEach((e, i)=>{
+    const p = parts.find(x=>x.id === e.participantId);
+    const color = (p && p.color) ? p.color : FALLBACK[i % FALLBACK.length];
+    const pct = Math.max(0, parseFloat(e.percent) || 0);
+    if(pct > 0){
+      stops.push(color + ' ' + acc + '% ' + Math.min(acc + pct, 100) + '%');
+      acc = Math.min(acc + pct, 100);
+    }
+    legendHtml += '<div class="legend-item"><span class="sw" style="background:' + color + '"></span>' +
+      '<span>' + escapeHtml(p ? p.name : 'غير محدد') + '</span><b>' + pct + '%</b></div>';
+  });
+  if(acc < 100) stops.push('var(--glass-strong) ' + acc + '% 100%');
+  donut.style.background = stops.length ? 'conic-gradient(' + stops.join(',') + ')' : 'var(--glass-strong)';
+  legend.innerHTML = legendHtml || '<div style="font-size:12.5px;color:var(--text-3)">لا بيانات لعرضها</div>';
+}
+
+document.getElementById('addEquityBtn').addEventListener('click', ()=>{
+  const parts = PrivexStore.get(K.participants, []);
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  if(mg.equity.length >= parts.length && parts.length > 0){
+    toast('كل المشاركين مضافون في التوزيع', 'info');
+    return;
+  }
+  if(parts.length === 0){
+    toast('سجّل المشاركين أولًا من صفحة المشاركين', 'error');
+    return;
+  }
+  mg.equity.push({participantId: null, percent: 0});
+  PrivexStore.set(K.management, mg);
+  renderEquity();
+});
+
+document.getElementById('addFoundersBtn').addEventListener('click', ()=>{
+  const parts = PrivexStore.get(K.participants, []);
+  const founders = parts.filter(p=>p.type === 'founder');
+  if(founders.length === 0){ toast('لا يوجد مشاركون من نوع «مؤسس»', 'error'); return; }
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  let added = 0;
+  founders.forEach(f=>{
+    if(!mg.equity.some(e=>e.participantId === f.id)){
+      mg.equity.push({participantId: f.id, percent: 0});
+      added++;
+    }
+  });
+  PrivexStore.set(K.management, mg);
+  toast(added > 0 ? 'أُدرج ' + added + ' مؤسسون — حددوا النسب' : 'المؤسسون مضافون مسبقًا', added > 0 ? 'success' : 'info');
+  renderEquity();
+});
+
+document.getElementById('equalSplitBtn').addEventListener('click', ()=>{
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  const n = mg.equity.length;
+  if(n === 0){ toast('أضف المساهمين أولًا', 'error'); return; }
+  const base = Math.floor(10000 / n) / 100;
+  let assigned = 0;
+  mg.equity.forEach((e, i)=>{
+    if(i === n - 1){ e.percent = Math.round((100 - assigned) * 100) / 100; }
+    else{ e.percent = base; assigned += base; }
+  });
+  PrivexStore.set(K.management, mg);
+  logActivity('توزيع ملكية متساوٍ', n + ' مساهمين');
+  toast('وُزّعت الملكية بالتساوي', 'success');
+  renderEquity();
+});
+
+/* ============================================================
+   قواعد اتخاذ القرار
+   ============================================================ */
+const RULE_OPTIONS = [
+  'يقرره صاحب المنصب المختص مباشرة',
+  'موافقة مديرَين اثنين',
+  'أغلبية أصحاب حق التصويت',
+  'أغلبية موصوفة (نسبة الاعتماد في الإعدادات)',
+  'إجماع المؤسسين كاملًا'
+];
+function renderRulesEditor(){
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  const wrap = document.getElementById('rulesList');
+  let html = '';
+  mg.decisionRules.forEach((r, i)=>{
+    let opts = '';
+    RULE_OPTIONS.forEach(o=>{
+      opts += '<option value="' + escapeHtml(o) + '"' + (o === r.rule ? ' selected' : '') + '>' + escapeHtml(o) + '</option>';
+    });
+    html += '<div class="rule-row">' +
+      '<input type="text" value="' + escapeHtml(r.type) + '" data-rtype="' + i + '" aria-label="نوع القرار">' +
+      '<select data-rrule="' + i + '">' + opts + '</select>' +
+      '<button class="mini-btn red" data-rdel="' + i + '" style="justify-content:center"><i data-lucide="trash-2"></i></button>' +
+      '</div>';
+  });
+  wrap.innerHTML = html;
+  lucide.createIcons();
+  wrap.querySelectorAll('[data-rtype]').forEach(inp=>inp.addEventListener('change', ()=>{
+    const mg2 = PrivexStore.get(K.management, defaultManagement());
+    mg2.decisionRules[parseInt(inp.getAttribute('data-rtype'),10)].type = inp.value.trim();
+    PrivexStore.set(K.management, mg2);
+  }));
+  wrap.querySelectorAll('[data-rrule]').forEach(sel=>sel.addEventListener('change', ()=>{
+    const mg2 = PrivexStore.get(K.management, defaultManagement());
+    mg2.decisionRules[parseInt(sel.getAttribute('data-rrule'),10)].rule = sel.value;
+    PrivexStore.set(K.management, mg2);
+  }));
+  wrap.querySelectorAll('[data-rdel]').forEach(b=>b.addEventListener('click', ()=>{
+    const mg2 = PrivexStore.get(K.management, defaultManagement());
+    mg2.decisionRules.splice(parseInt(b.getAttribute('data-rdel'),10), 1);
+    PrivexStore.set(K.management, mg2);
+    renderRulesEditor();
+  }));
+}
+document.getElementById('addRuleBtn').addEventListener('click', ()=>{
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  mg.decisionRules.push({id: uid('r'), type:'نوع قرار جديد — عدّل الاسم', rule: RULE_OPTIONS[2]});
+  PrivexStore.set(K.management, mg);
+  renderRulesEditor();
+});
+
+/* ---------- ملاحظات النقاش ---------- */
+const mgNotes = document.getElementById('mgNotes');
+mgNotes.addEventListener('input', ()=>{
+  clearTimeout(mgNotes._t);
+  mgNotes._t = setTimeout(()=>{
+    const mg = PrivexStore.get(K.management, defaultManagement());
+    mg.discussionNotes = mgNotes.value;
+    PrivexStore.set(K.management, mg);
+  }, 600);
+});
+
+/* ============================================================
+   محرك القرارات والتصويت (نفس نمط company.html)
+   ============================================================ */
+function effectiveVoters(){
+  const s = PrivexStore.get(K.settings, defaultSettings());
+  const parts = PrivexStore.get(K.participants, []);
+  return parts.filter(p=>p.canVote && (s.guestsCanVote || p.type !== 'guest'));
+}
+function pageDecisions(){
+  return PrivexStore.get(K.decisions, []).filter(d=>d.page === CURRENT_PAGE);
+}
+function decisionVotes(decision){
+  const votes = PrivexStore.get(K.votes, []);
+  return votes.filter(v=>v.decisionId === decision.id && (v.round || 1) === (decision.round || 1));
+}
+function tally(decision){
+  const vs = decisionVotes(decision);
+  const agree = vs.filter(v=>v.choice === 'agree').length;
+  const disagree = vs.filter(v=>v.choice === 'disagree').length;
+  const abstain = vs.filter(v=>v.choice === 'abstain').length;
+  const cast = agree + disagree + abstain;
+  const decisive = agree + disagree;
+  const pct = decisive > 0 ? Math.round(agree / decisive * 1000) / 10 : 0;
+  return {agree, disagree, abstain, cast, decisive, pct};
+}
+function renderRulesSummary(){
+  const s = PrivexStore.get(K.settings, defaultSettings());
+  const voteTypeTxt = {normal:'عادي (معلن)', secret:'سري — لا تُعرض أسماء المصوّتين', consensus:'إجماع كامل — يُرفض القرار بوجود صوت اعتراض واحد'};
+  document.getElementById('rulesSummary').innerHTML =
+    'نسبة الاعتماد: <b style="color:var(--text)">' + s.approvalPercent + '%</b> من الأصوات الحاسمة (الممتنع خارج النسبة).<br>' +
+    'النصاب: <b style="color:var(--text)">' + s.quorumMin + '</b> أصوات مُدلى بها على الأقل.<br>' +
+    'نوع التصويت: <b style="color:var(--text)">' + voteTypeTxt[s.voteType] + '</b>.<br>' +
+    'النتائج: <b style="color:var(--text)">' + (s.showLiveResults ? 'مباشرة أثناء التصويت' : 'بعد إغلاق التصويت') + '</b>.<br>' +
+    'أصحاب حق التصويت حاليًا: <b style="color:var(--text)">' + effectiveVoters().length + '</b>. صوت واحد لكل شخص في كل جولة.' +
+    '<br><b style="color:var(--gold)">تنبيه:</b> يُستحسن أن تُتخذ قرارات الملكية بالإجماع (يمكن ضبط النوع من الإعدادات قبل فتح التصويت).';
+}
+
+document.getElementById('genProposalBtn').addEventListener('click', ()=>{
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  const parts = PrivexStore.get(K.participants, []);
+  if(mg.positions.length === 0 && mg.equity.length === 0){
+    toast('أضف المناصب أو توزيع الملكية أولًا', 'error');
+    return;
+  }
+  const total = Math.round(mg.equity.reduce((s, e)=>s + (parseFloat(e.percent) || 0), 0) * 10) / 10;
+  let txt = 'يعتمد المجتمعون الهيكل الإداري وتوزيع الملكية على النحو الآتي:\n';
+  if(mg.positions.length){
+    txt += '\nأولًا — المناصب والصلاحيات:';
+    mg.positions.forEach(pos=>{
+      const h = parts.find(p=>p.id === pos.participantId);
+      txt += '\n• ' + pos.name + ': ' + (h ? h.name : 'يُحدد لاحقًا') + (pos.duties ? ' — ' + pos.duties : '');
+    });
+  }
+  if(mg.equity.length){
+    txt += '\n\nثانيًا — توزيع الملكية (المجموع ' + total + '%):';
+    mg.equity.forEach(e=>{
+      const p = parts.find(x=>x.id === e.participantId);
+      txt += '\n• ' + (p ? p.name : 'غير محدد') + ': ' + (e.percent || 0) + '%';
+    });
+    if(total !== 100) txt += '\n(تنبيه: المجموع لا يساوي 100% — يُصحح قبل الاعتماد)';
+  }
+  if(mg.decisionRules.length){
+    txt += '\n\nثالثًا — آلية اتخاذ القرار:';
+    mg.decisionRules.forEach(r=>{ txt += '\n• ' + r.type + ': ' + r.rule + '.'; });
+  }
+  txt += '\n\nرابعًا — يُقر المجتمعون فصل ملكية الأسهم عن مستحقات العمل التشغيلية، فلا يستحق المؤسس نصيبًا من أي مشروع دون مشاركة فعلية، باستثناء حصته من أرباح الشركة الموزعة.';
+  document.getElementById('dTitle').value = 'اعتماد الهيكل الإداري وتوزيع الملكية وآلية اتخاذ القرار';
+  document.getElementById('dText').value = txt;
+  toast('تم توليد المقترح — راجعوه قبل الإنشاء', 'success');
+});
+
+document.getElementById('createDecisionBtn').addEventListener('click', ()=>{
+  const title = document.getElementById('dTitle').value.trim();
+  const text = document.getElementById('dText').value.trim();
+  if(!title || !text){ toast('أدخل عنوان القرار ونص المقترح', 'error'); return; }
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  const total = Math.round(mg.equity.reduce((s, e)=>s + (parseFloat(e.percent) || 0), 0) * 10) / 10;
+  const create = ()=>{
+    const decisions = PrivexStore.get(K.decisions, []);
+    decisions.unshift({
+      id: uid('d'), page: CURRENT_PAGE, pageTitle: PAGE_TITLE,
+      title: title, proposalText: text,
+      status:'draft', round:1, reopenReason:'',
+      createdAt: new Date().toISOString(), closedAt:null, result:null
+    });
+    PrivexStore.set(K.decisions, decisions);
+    logActivity('إنشاء قرار', title);
+    document.getElementById('dTitle').value = '';
+    document.getElementById('dText').value = '';
+    toast('أُنشئ القرار كمسودة — افتح التصويت عند الجاهزية', 'success');
+    renderDecisions();
+  };
+  if(mg.equity.length > 0 && total !== 100){
+    askConfirm('مجموع نسب الملكية حاليًا ' + total + '% وليس 100%. هل تريد إنشاء القرار رغم ذلك؟', create);
+  }else{
+    create();
+  }
+});
+
+function updateDecision(id, mutator){
+  const decisions = PrivexStore.get(K.decisions, []);
+  const idx = decisions.findIndex(d=>d.id === id);
+  if(idx === -1) return null;
+  mutator(decisions[idx]);
+  PrivexStore.set(K.decisions, decisions);
+  return decisions[idx];
+}
+function openVoting(id){
+  const voters = effectiveVoters();
+  if(voters.length === 0){ toast('لا يوجد أصحاب حق تصويت — سجّلهم من صفحة المشاركين', 'error'); return; }
+  const d = updateDecision(id, d=>{ d.status = 'open'; });
+  logActivity('فتح التصويت', d.title);
+  toast('فُتح التصويت على: ' + d.title, 'info');
+  renderDecisions();
+}
+function castVote(id, choice){
+  const decisions = PrivexStore.get(K.decisions, []);
+  const d = decisions.find(x=>x.id === id);
+  if(!d || d.status !== 'open'){ toast('التصويت غير مفتوح على هذا القرار', 'error'); return; }
+  const p = getActiveParticipant();
+  if(!p){ toast('اختر المشارك النشط أولًا من صفحة المشاركين', 'error'); return; }
+  const s = PrivexStore.get(K.settings, defaultSettings());
+  const canVote = p.canVote && (s.guestsCanVote || p.type !== 'guest');
+  if(!canVote){ toast(p.name + ' لا يملك حق تصويت فعّال', 'error'); return; }
+  const votes = PrivexStore.get(K.votes, []);
+  const already = votes.find(v=>v.decisionId === id && v.participantId === p.id && (v.round || 1) === (d.round || 1));
+  if(already){ toast(p.name + ' صوّت مسبقًا في هذه الجولة — صوت واحد لكل شخص', 'error'); return; }
+  votes.push({
+    id: uid('v'), decisionId: id, round: d.round || 1,
+    participantId: p.id, participantName: p.name,
+    choice: choice, at: new Date().toISOString()
+  });
+  PrivexStore.set(K.votes, votes);
+  const choiceTxt = {agree:'موافق', disagree:'غير موافق', abstain:'ممتنع'};
+  logActivity('تصويت (' + choiceTxt[choice] + ')', d.title);
+  toast('سُجّل صوت ' + p.name + ': ' + choiceTxt[choice], 'success');
+  if(s.voteType === 'consensus' && choice === 'disagree'){ closeVoting(id, true); return; }
+  renderDecisions();
+}
+function closeVoting(id, silent){
+  const decisions = PrivexStore.get(K.decisions, []);
+  const d = decisions.find(x=>x.id === id);
+  if(!d) return;
+  const s = PrivexStore.get(K.settings, defaultSettings());
+  const t = tally(d);
+  const doClose = ()=>{
+    let status;
+    const quorumMet = t.cast >= s.quorumMin;
+    if(!quorumMet){ status = 'deferred'; }
+    else if(s.voteType === 'consensus'){ status = (t.disagree === 0 && t.agree > 0) ? 'approved' : 'rejected'; }
+    else{ status = (t.pct >= s.approvalPercent && t.agree > 0) ? 'approved' : 'rejected'; }
+    updateDecision(id, dd=>{
+      dd.status = status;
+      dd.closedAt = new Date().toISOString();
+      dd.result = {agree:t.agree, disagree:t.disagree, abstain:t.abstain, pct:t.pct, quorumMet:quorumMet, round: dd.round || 1};
+    });
+    const stTxt = {approved:'اعتُمد القرار ✔', rejected:'رُفض القرار', deferred:'أُجّل القرار لعدم اكتمال النصاب'};
+    logActivity('إغلاق التصويت — ' + stTxt[status], d.title + ' (موافقة ' + t.pct + '%)');
+    toast(stTxt[status], status === 'approved' ? 'success' : (status === 'rejected' ? 'error' : 'info'));
+    renderDecisions();
+  };
+  if(silent){ doClose(); return; }
+  const votersCount = effectiveVoters().length;
+  if(t.cast < votersCount){
+    askConfirm('صوّت ' + t.cast + ' من أصل ' + votersCount + ' من أصحاب حق التصويت. إغلاق التصويت واحتساب النتيجة الآن؟', doClose);
+  }else{ doClose(); }
+}
+function deferDecision(id){
+  const d = updateDecision(id, d=>{ d.status = 'deferred'; d.closedAt = new Date().toISOString(); });
+  logActivity('تأجيل قرار', d.title);
+  toast('أُجّل القرار', 'info');
+  renderDecisions();
+}
+function deleteDecision(id){
+  const decisions = PrivexStore.get(K.decisions, []);
+  const d = decisions.find(x=>x.id === id);
+  if(!d) return;
+  askConfirm('سيُحذف القرار «' + d.title + '» وجميع أصواته نهائيًا. هل أنت متأكد؟', ()=>{
+    PrivexStore.set(K.decisions, decisions.filter(x=>x.id !== id));
+    PrivexStore.set(K.votes, PrivexStore.get(K.votes, []).filter(v=>v.decisionId !== id));
+    logActivity('حذف قرار', d.title);
+    toast('حُذف القرار', 'info');
+    renderDecisions();
+  });
+}
+let reopenTargetId = null;
+function reopenDecision(id){
+  reopenTargetId = id;
+  document.getElementById('reopenReason').value = '';
+  document.getElementById('reopenOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('reopenReason').focus(), 100);
+}
+document.getElementById('reopenYes').addEventListener('click', ()=>{
+  const reason = document.getElementById('reopenReason').value.trim();
+  if(!reason){ toast('اذكر سبب إعادة الفتح — سيُوثق في السجل', 'error'); return; }
+  const d = updateDecision(reopenTargetId, d=>{
+    d.status = 'open'; d.round = (d.round || 1) + 1;
+    d.reopenReason = reason; d.closedAt = null;
+  });
+  document.getElementById('reopenOverlay').classList.remove('open');
+  logActivity('إعادة فتح قرار (جولة ' + d.round + ')', d.title + ' — السبب: ' + reason);
+  toast('أُعيد فتح القرار في جولة جديدة', 'info');
+  reopenTargetId = null;
+  renderDecisions();
+});
+document.getElementById('reopenNo').addEventListener('click', ()=>{
+  document.getElementById('reopenOverlay').classList.remove('open');
+  reopenTargetId = null;
+});
+document.getElementById('reopenOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'reopenOverlay'){ e.target.classList.remove('open'); reopenTargetId = null; }
+});
+
+const STATUS_TXT = {
+  draft:{t:'مسودة', i:'file-text'},
+  open:{t:'التصويت مفتوح', i:'radio'},
+  approved:{t:'معتمد', i:'check-check'},
+  rejected:{t:'مرفوض', i:'x-circle'},
+  deferred:{t:'مؤجل', i:'clock'},
+  reopened:{t:'معاد فتحه', i:'rotate-ccw'}
+};
+function resultRow(label, cls, count, maxRef){
+  const pct = maxRef > 0 ? Math.round(count / maxRef * 100) : 0;
+  return '<div class="result-row">' +
+    '<span class="result-label">' + label + '</span>' +
+    '<div class="result-track"><div class="result-fill ' + cls + '" style="width:' + pct + '%"></div></div>' +
+    '<span class="result-num">' + count + '</span></div>';
+}
+function renderDecisions(){
+  const s = PrivexStore.get(K.settings, defaultSettings());
+  const list = pageDecisions();
+  const wrap = document.getElementById('decisionsList');
+  if(list.length === 0){
+    wrap.innerHTML = '<div class="empty"><i data-lucide="gavel"></i>' +
+      '<h3>لا توجد قرارات في هذا المحور بعد</h3>' +
+      '<p>ولّدوا المقترح من بيانات المناصب والملكية أعلاه ثم أنشئوا القرار وافتحوا التصويت.</p></div>';
+    lucide.createIcons();
+    return;
+  }
+  let html = '';
+  list.forEach(d=>{
+    const st = STATUS_TXT[d.status] || STATUS_TXT.draft;
+    const t = tally(d);
+    const votersCount = effectiveVoters().length;
+    const showResults = (d.status !== 'open') || s.showLiveResults;
+    const isSecret = s.voteType === 'secret';
+    html += '<div class="decision-card ' + d.status + '">' +
+      '<div class="d-head">' +
+        '<div class="d-title">' + escapeHtml(d.title) + ((d.round || 1) > 1 ? ' <span class="tag reopened">جولة ' + d.round + '</span>' : '') + '</div>' +
+        '<span class="tag ' + d.status + '"><i data-lucide="' + st.i + '"></i> ' + st.t + '</span>' +
+      '</div>' +
+      '<div class="d-text">' + escapeHtml(d.proposalText) + '</div>';
+    if(d.reopenReason){
+      html += '<div class="d-meta"><b>سبب إعادة الفتح:</b> ' + escapeHtml(d.reopenReason) + '</div>';
+    }
+    html += '<div class="d-meta">أُنشئ: ' + fmtDateTime(d.createdAt) + (d.closedAt ? ' • أُغلق: ' + fmtDateTime(d.closedAt) : '') + '</div>';
+    if(d.status === 'open'){
+      html += '<div class="vote-btns">' +
+        '<button class="vote-btn agree" data-vote="agree" data-id="' + d.id + '"><i data-lucide="thumbs-up"></i> موافق</button>' +
+        '<button class="vote-btn disagree" data-vote="disagree" data-id="' + d.id + '"><i data-lucide="thumbs-down"></i> غير موافق</button>' +
+        '<button class="vote-btn abstain" data-vote="abstain" data-id="' + d.id + '"><i data-lucide="minus"></i> ممتنع</button>' +
+      '</div>';
+      html += '<div class="d-meta">أدلى بصوته ' + t.cast + ' من أصل ' + votersCount + ' • النصاب المطلوب: ' + s.quorumMin + '</div>';
+    }
+    if(showResults && t.cast > 0){
+      const maxRef = Math.max(votersCount, t.cast, 1);
+      html += '<div style="margin-top:10px">' +
+        resultRow('موافق', 'agree', t.agree, maxRef) +
+        resultRow('غير موافق', 'disagree', t.disagree, maxRef) +
+        resultRow('ممتنع', 'abstain', t.abstain, maxRef) +
+        '<div class="d-meta">نسبة الموافقة من الأصوات الحاسمة: <b style="color:var(--text)">' + t.pct + '%</b> (المطلوب ' + s.approvalPercent + '%)' +
+        (t.cast >= s.quorumMin ? ' • النصاب مكتمل ✔' : ' • النصاب غير مكتمل') + '</div>';
+      if(!isSecret){
+        html += '<div class="voters-list">';
+        decisionVotes(d).forEach(v=>{
+          html += '<span class="voter-pill"><span class="dot ' + v.choice + '"></span>' + escapeHtml(v.participantName) + '</span>';
+        });
+        html += '</div>';
+      }else{
+        html += '<div class="d-meta">تصويت سري — لا تُعرض أسماء المصوّتين.</div>';
+      }
+      html += '</div>';
+    }else if(d.status === 'open' && !showResults){
+      html += '<div class="d-meta" style="margin-top:8px">النتائج مخفية حتى إغلاق التصويت (وفق الإعدادات).</div>';
+    }
+    html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">';
+    if(d.status === 'draft'){
+      html += '<button class="mini-btn green" data-open="' + d.id + '"><i data-lucide="radio"></i> فتح التصويت</button>' +
+              '<button class="mini-btn red" data-delete="' + d.id + '"><i data-lucide="trash-2"></i> حذف</button>';
+    }else if(d.status === 'open'){
+      html += '<button class="mini-btn purple" data-close="' + d.id + '"><i data-lucide="gavel"></i> إغلاق واحتساب النتيجة</button>' +
+              '<button class="mini-btn gold" data-defer="' + d.id + '"><i data-lucide="clock"></i> تأجيل القرار</button>';
+    }else{
+      html += '<button class="mini-btn purple" data-reopen="' + d.id + '"><i data-lucide="rotate-ccw"></i> إعادة فتح (مع سبب)</button>' +
+              '<button class="mini-btn red" data-delete="' + d.id + '"><i data-lucide="trash-2"></i> حذف</button>';
+    }
+    html += '</div></div>';
+  });
+  wrap.innerHTML = html;
+  lucide.createIcons();
+  wrap.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click', ()=>castVote(b.getAttribute('data-id'), b.getAttribute('data-vote'))));
+  wrap.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click', ()=>openVoting(b.getAttribute('data-open'))));
+  wrap.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click', ()=>closeVoting(b.getAttribute('data-close'), false)));
+  wrap.querySelectorAll('[data-defer]').forEach(b=>b.addEventListener('click', ()=>deferDecision(b.getAttribute('data-defer'))));
+  wrap.querySelectorAll('[data-reopen]').forEach(b=>b.addEventListener('click', ()=>reopenDecision(b.getAttribute('data-reopen'))));
+  wrap.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click', ()=>deleteDecision(b.getAttribute('data-delete'))));
+}
+
+/* ---------- استجابة الشبكة ---------- */
+function fixGrids(){
+  const g1 = document.getElementById('mainGrid');
+  const g2 = document.getElementById('proposalGrid');
+  const narrow = window.innerWidth < 980;
+  g1.style.gridTemplateColumns = narrow ? '1fr' : '1fr 1fr';
+  g2.style.gridTemplateColumns = narrow ? '1fr' : '1fr 1fr';
+}
+window.addEventListener('resize', fixGrids);
+
+/* ---------- التهيئة ---------- */
+function ensureDefaults(){
+  if(PrivexStore.get(K.settings, null) === null) localStorage.setItem(K.settings, JSON.stringify(defaultSettings()));
+  if(PrivexStore.get(K.meeting, null) === null) localStorage.setItem(K.meeting, JSON.stringify(defaultMeeting()));
+  if(PrivexStore.get(K.management, null) === null) localStorage.setItem(K.management, JSON.stringify(defaultManagement()));
+  ['participants','votes','decisions','projects','tasks','funds','log'].forEach(k=>{
+    if(PrivexStore.get(K[k], null) === null) localStorage.setItem(K[k], JSON.stringify([]));
+  });
+}
+function loadPageData(){
+  const mg = PrivexStore.get(K.management, defaultManagement());
+  mgNotes.value = mg.discussionNotes || '';
+  rebuildHolderOptions(null);
+  renderPositions();
+  renderEquity();
+  renderRulesEditor();
+}
+function refreshAll(){
+  buildNav();
+  renderActiveParticipant();
+  renderTopicState();
+  renderRulesSummary();
+  renderDecisions();
+  lucide.createIcons();
+}
+window.addEventListener('storage', ()=>{ refreshAll(); loadPageData(); });
+
+ensureDefaults();
+applyTheme();
+loadPageData();
+refreshAll();
+fixGrids();
+</script>
+</body>
+</html>
